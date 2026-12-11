@@ -18,20 +18,8 @@ A fast, collaborative knowledge base for your team, with rich-text documents, ne
 | **Source** | [https://github.com/outline/outline](https://github.com/outline/outline) |
 | **Website** | [https://www.getoutline.com/](https://www.getoutline.com/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **FreeBSD Port**. Built from latest FreeBSD packages. | Most users — recommended. |
-
-## Parts
-
-| Service | Image | Role | |
-|---|---|---|---|
-| **outline** | `ghcr.io/daemonless/outline:latest` | Collaborative knowledge base web UI and API | [docs](https://github.com/daemonless/outline) |
-| **postgres** | `ghcr.io/daemonless/postgres:18` | PostgreSQL database for documents, collections and users | [docs](https://github.com/daemonless/postgres) |
-| **redis** | `ghcr.io/daemonless/redis:latest` | Redis cache and pub/sub broker for real-time collaboration | [docs](https://github.com/daemonless/redis) |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -131,7 +119,23 @@ services:
 ```
 
 Then run `podman-compose up -d`.
+
+### Fjord
+
+Install and manage **Outline** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install outline
+```
 Open `http://<server>:${WEB_HOST_PORT:-3000}` from another machine (the server's own browser can't use a published port).
+
+## Parts
+
+| Service | Image | Role | |
+|---|---|---|---|
+| **outline** | `ghcr.io/daemonless/outline:latest` | Collaborative knowledge base web UI and API | [docs](https://github.com/daemonless/outline) |
+| **postgres** | `ghcr.io/daemonless/postgres:18` | PostgreSQL database for documents, collections and users | [docs](https://github.com/daemonless/postgres) |
+| **redis** | `ghcr.io/daemonless/redis:latest` | Redis cache and pub/sub broker for real-time collaboration | [docs](https://github.com/daemonless/redis) |
 
 ## Setup Instructions
 
@@ -191,6 +195,11 @@ Outline uses the Business Source License 1.1, which is not an open source licens
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `3000` | TCP | Web UI |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **FreeBSD Port**. Built from latest FreeBSD packages. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
